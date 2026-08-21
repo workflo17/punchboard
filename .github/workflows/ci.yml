@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # No services: block and no postgres container. PGlite compiles Postgres
+      # to WebAssembly and runs it inside the test process, so the row level
+      # security tests exercise the real engine on a runner with no database
+      # installed.
+      - name: Test
+        run: npm test
