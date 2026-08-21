@@ -1,5 +1,7 @@
 # Punchboard
 
+[![CI](https://github.com/workflo17/punchboard/actions/workflows/ci.yml/badge.svg)](https://github.com/workflo17/punchboard/actions/workflows/ci.yml)
+
 Active jobs and punch lists for a contractor. An owner runs the board, crew work the list from
 a phone on site, and the homeowner watches progress through a link that is not an account.
 
